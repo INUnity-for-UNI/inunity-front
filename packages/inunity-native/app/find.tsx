@@ -34,6 +34,7 @@ export default function Find() {
         sharedCookiesEnabled
         onMessage={(event) => {
           const message = parseMessage(event.nativeEvent.data);
+          if (!message) return;
           handleMessage(message, {
             [MessageEventType.Navigation]: () => {
               router.push('/find')

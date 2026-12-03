@@ -58,6 +58,7 @@ export default function Index() {
       onLoadEnd={() => setIsLoading(false)}
       onMessage={(event) => {
         const message = parseMessage(event.nativeEvent.data);
+        if (!message) return;
         handleMessage(message, {
           [MessageEventType.Login]: () => {
             router.push("/list");

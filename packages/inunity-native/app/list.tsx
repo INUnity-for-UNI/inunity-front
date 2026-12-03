@@ -34,6 +34,7 @@ export default function List() {
         sharedCookiesEnabled
         onMessage={(event) => {
           const message = parseMessage(event.nativeEvent.data);
+          if (!message) return;
           handleMessage(message, {
             [MessageEventType.Navigation]: () => {
               const navigation = message.value as NavigationEvent;

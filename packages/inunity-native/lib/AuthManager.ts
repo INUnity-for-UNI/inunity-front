@@ -85,7 +85,9 @@ export default class AuthManager {
    * SecureStore에서 모든 쿠키를 삭제합니다.
    */
   static async clearAllCookiesFromStorage(): Promise<void> {
-    this.COOKIE_KEYS.forEach((key) => SecureStoreManager.clear(key));
+    await Promise.all(
+      this.COOKIE_KEYS.map((key) => SecureStoreManager.clear(key))
+    );
   }
 
   /**
