@@ -55,12 +55,17 @@ export default function CustomWebView({
       onLoadEnd={() => setIsLoading(false)}
       onMessage={(event) => {
         const message = parseMessage(event.nativeEvent.data);
+        if (!message) return;
         handleMessage(message, {
           [MessageEventType.Login]: async () => {
             const cookies = await AuthManager.getAllCookiesFromManager();
             await AuthManager.saveBulkCookiesToStorage(cookies);
             const token = await Notifications.getDevicePushTokenAsync();
-            
+
+          },
+          [MessageEventType.Logout]: async () => {
+            // 웹에서 로그아웃하면 SecureStore·웹뷰 쿠키를 함께 지워, 다음 실행 때 자동 로그인되지 않게 합니다.
+            await AuthManager.clearAllCookies();
           },
           [MessageEventType.Navigation]: () => {
             const navigation = message.value as NavigationEvent;
